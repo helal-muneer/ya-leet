@@ -1,0 +1,13 @@
+<%- include('layout', { active: 'settings', body: `
+<h1>الإعدادات</h1>
+${typeof saved !== 'undefined' && saved ? '<p class="saved">✅ تم حفظ الإعدادات</p>' : ''}
+<div class="card">
+  <form method="POST" action="/admin/settings">
+    <label>عنوان الموقع<input type="text" name="site_title" value="${title}"></label>
+    <label>وصف الموقع<input type="text" name="site_description" value="${description}"></label>
+    <label class="checkbox-label"><input type="checkbox" name="require_approval" value="1" ${requireApproval ? 'checked' : ''}> يتطلب موافقة على القصص</label>
+    <label class="checkbox-label"><input type="checkbox" name="require_email" value="1" ${requireEmail ? 'checked' : ''}> يتطلب البريد الإلكتروني</label>
+    <button type="submit">حفظ</button>
+  </form>
+</div>
+` }) %>

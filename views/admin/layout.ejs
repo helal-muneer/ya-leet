@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'IBM Plex Sans Arabic', sans-serif; background: #f5f5f5; color: #1a1a1a; direction: rtl; }
+    .sidebar { position: fixed; right: 0; top: 0; bottom: 0; width: 220px; background: #fff; border-left: 2px solid #059669; padding: 24px 0; }
+    .sidebar h2 { color: #059669; text-align: center; margin-bottom: 24px; font-size: 1.2em; }
+    .sidebar a { display: block; padding: 12px 24px; color: #333; text-decoration: none; font-size: 0.95em; }
+    .sidebar a:hover, .sidebar a.active { background: #f0fdf4; color: #059669; }
+    .sidebar .logout { margin-top: 40px; color: #e53e3e; }
+    .main { margin-right: 220px; padding: 32px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: #fff; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .stat-card .num { font-size: 2em; font-weight: 700; color: #059669; }
+    .stat-card .label { font-size: 0.85em; color: #999; margin-top: 4px; }
+    h1 { color: #333; margin-bottom: 20px; }
+    table { width: 100%; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-collapse: collapse; }
+    th, td { padding: 12px 16px; text-align: right; border-bottom: 1px solid #f0f0f0; font-size: 0.9em; }
+    th { background: #f9f9f9; color: #666; font-weight: 600; }
+    td .content-preview { max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 0.8em; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-approved { background: #d1fae5; color: #065f46; }
+    .btn { padding: 6px 14px; border: none; border-radius: 6px; font-family: inherit; font-size: 0.85em; cursor: pointer; text-decoration: none; }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-red { background: #e53e3e; color: #fff; }
+    .btn-yellow { background: #f59e0b; color: #fff; }
+    .actions { display: flex; gap: 6px; }
+    form { display: inline; }
+    .card { background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); max-width: 500px; }
+    .card label { display: block; margin-bottom: 14px; font-size: 0.95em; color: #333; }
+    .card input[type="text"], .card input[type="email"], .card textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 1em; margin-top: 4px; }
+    .card .checkbox-label { display: flex; align-items: center; gap: 8px; }
+    .card .checkbox-label input { width: auto; }
+    .card button { padding: 12px 32px; background: #059669; color: #fff; border: none; border-radius: 10px; font-family: inherit; font-size: 1em; cursor: pointer; }
+    .card button:hover { background: #047857; }
+    .saved { color: #059669; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2><%= title %></h2>
+    <a href="/admin" class="<%= active === 'dashboard' ? 'active' : '' %>">📊 لوحة التحكم</a>
+    <a href="/admin/stories" class="<%= active === 'stories' ? 'active' : '' %>">📝 القصص</a>
+    <a href="/admin/settings" class="<%= active === 'settings' ? 'active' : '' %>">⚙️ الإعدادات</a>
+    <a href="/admin/logout" class="logout">🚪 خروج</a>
+  </div>
+  <div class="main"><%- body %></div>
+</body>
+</html>

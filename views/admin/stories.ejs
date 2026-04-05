@@ -1,0 +1,20 @@
+<%- include('layout', { active: 'stories', body: `
+<h1>إدارة القصص</h1>
+<table>
+  <thead><tr><th>#</th><th>الاسم</th><th>المحتوى</th><th>الحالة</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+  <tbody>
+    ${stories.map(s => `<tr>
+      <td>${s.id}</td>
+      <td>${s.hide_name ? 'مجهول' : s.name}</td>
+      <td class="content-preview">${s.content}</td>
+      <td>${s.approved ? '<span class="badge badge-approved">معتمدة</span>' : '<span class="badge badge-pending">معلّقة</span>'}</td>
+      <td>${new Date(s.created_at).toLocaleDateString('ar-SA')}</td>
+      <td class="actions">
+        ${!s.approved ? `<form method="POST" action="/admin/stories/${s.id}/approve"><button class="btn btn-green" type="submit">اعتماد</button></form>` : ''}
+        <form method="POST" action="/admin/stories/${s.id}/pin"><button class="btn btn-yellow" type="submit">${s.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button></form>
+        <form method="POST" action="/admin/stories/${s.id}/delete" onsubmit="return confirm('هل أنت متأكد؟')"><button class="btn btn-red" type="submit">حذف</button></form>
+      </td>
+    </tr>`).join('')}
+  </tbody>
+</table>
+` }) %>

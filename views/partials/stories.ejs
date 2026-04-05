@@ -1,0 +1,13 @@
+<% stories.forEach(s => { %>
+<div class="card">
+  <div class="content"><%= s.content %></div>
+  <div class="meta">
+    <span class="date"><%= new Date(s.created_at).toLocaleDateString('ar-SA') %></span>
+    <div class="meta-right">
+      <span class="name"><%= s.hide_name ? 'مجهول' : s.name %></span>
+      <a href="https://twitter.com/intent/tweet?text=<%= encodeURIComponent(s.content.substring(0,100)) %>" target="_blank" class="share-btn" title="مشاركة على تويتر">𝕏</a>
+      <a href="https://wa.me/?text=<%= encodeURIComponent(s.content.substring(0,100)) %>" target="_blank" class="share-btn" title="مشاركة على واتساب">💬</a>
+    </div>
+  </div>
+</div>
+<% }) %>

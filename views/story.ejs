@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تجربة — <%= title %></title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'IBM Plex Sans Arabic', sans-serif; background: #f5f5f5; color: #1a1a1a; direction: rtl; }
+    header { background: #fff; padding: 24px 16px; text-align: center; border-bottom: 2px solid #059669; }
+    header h1 { color: #059669; font-size: 1.5em; }
+    header h1 a { text-decoration: none; color: inherit; }
+    .container { max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 16px; padding: 36px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .card .content { font-size: 1.3em; line-height: 2; color: #222; margin-bottom: 24px; }
+    .card .meta { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid #f0f0f0; }
+    .card .name { font-size: 0.95em; color: #059669; font-weight: 600; }
+    .card .date { font-size: 0.85em; color: #999; }
+    .card .views { font-size: 0.8em; color: #bbb; margin-top: 4px; }
+    .back { display: inline-block; color: #059669; text-decoration: none; font-size: 0.95em; margin-bottom: 20px; }
+    .back:hover { text-decoration: underline; }
+    .share { margin-top: 24px; display: flex; gap: 10px; justify-content: center; }
+    .share a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 10px; text-decoration: none; color: #fff; font-size: 0.9em; font-family: inherit; }
+    .share .twitter { background: #1da1f2; }
+    .share .whatsapp { background: #25d366; }
+  </style>
+</head>
+<body>
+  <header><h1><a href="/"><%= title %></a></h1></header>
+  <div class="container">
+    <a href="/" class="back">← العودة</a>
+    <div class="card">
+      <div class="content"><%= story.content %></div>
+      <div class="meta">
+        <span class="date"><%= new Date(story.created_at).toLocaleDateString('ar-SA') %></span>
+        <span class="name"><%= story.hide_name ? 'مجهول' : story.name %></span>
+      </div>
+      <div class="views"><%= story.views %> مشاهدة</div>
+    </div>
+    <div class="share">
+      <a class="twitter" href="https://twitter.com/intent/tweet?text=<%= encodeURIComponent(story.content.substring(0, 100)) %>" target="_blank">𝕏 تويتر</a>
+      <a class="whatsapp" href="https://wa.me/?text=<%= encodeURIComponent(story.content.substring(0, 100)) %>" target="_blank">واتساب</a>
+    </div>
+  </div>
+</body>
+</html>

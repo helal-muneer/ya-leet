@@ -1,0 +1,9 @@
+<%- include('layout', { active: 'dashboard', body: `
+<h1>لوحة التحكم</h1>
+<div class="stats">
+  <div class="stat-card"><div class="num">${total}</div><div class="label">إجمالي القصص</div></div>
+  <div class="stat-card"><div class="num">${approved}</div><div class="label">قصص معتمدة</div></div>
+  <div class="stat-card"><div class="num">${pending}</div><div class="label">بانتظار الموافقة</div></div>
+  <div class="stat-card"><div class="num">${pinned}</div><div class="label">مثبّتة</div></div>
+</div>
+` }) %>
